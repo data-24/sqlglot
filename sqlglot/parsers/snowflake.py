@@ -888,6 +888,7 @@ class SnowflakeParser(parser.Parser):
         "FUNCTIONS": _show_parser("FUNCTIONS"),
         "PROCEDURES": _show_parser("PROCEDURES"),
         "WAREHOUSES": _show_parser("WAREHOUSES"),
+        "INDEXES": _show_parser("INDEXES"),
         "ICEBERG TABLES": _show_parser("TABLES", iceberg=True),
         "TERSE ICEBERG TABLES": _show_parser("TABLES", terse=True, iceberg=True),
         "TERSE DATABASES": _show_parser("DATABASES", terse=True),
@@ -897,6 +898,7 @@ class SnowflakeParser(parser.Parser):
         "TERSE VIEWS": _show_parser("VIEWS", terse=True),
         "TERSE SEQUENCES": _show_parser("SEQUENCES", terse=True),
         "TERSE USERS": _show_parser("USERS", terse=True),
+        "TERSE INDEXES": _show_parser("INDEXES", terse=True),
         # TERSE has no semantic effect for KEYS, so we do not set the terse AST arg
         "TERSE PRIMARY KEYS": _show_parser("PRIMARY KEYS"),
         "TERSE IMPORTED KEYS": _show_parser("IMPORTED KEYS"),

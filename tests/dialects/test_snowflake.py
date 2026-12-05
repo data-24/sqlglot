@@ -6202,6 +6202,24 @@ MATCH_RECOGNIZE (
         ast = parse_one('SHOW PRIMARY KEYS IN "TEST"."PUBLIC"."foo"', read="snowflake")
         self.assertEqual(ast.find(exp.Table).sql(dialect="snowflake"), '"TEST"."PUBLIC"."foo"')
 
+    def test_show_indexes(self):
+        self.validate_identity("SHOW INDEXES")
+        self.validate_identity("SHOW INDEXES LIKE '%foo%' IN ACCOUNT")
+        self.validate_identity("SHOW INDEXES IN ACCOUNT")
+        self.validate_identity("SHOW INDEXES IN DATABASE")
+        self.validate_identity("SHOW INDEXES IN DATABASE my_db")
+        self.validate_identity("SHOW INDEXES IN SCHEMA my_db.my_schema")
+        self.validate_identity("SHOW INDEXES IN TABLE")
+        self.validate_identity("SHOW INDEXES IN TABLE my_db.my_schema.my_table")
+        self.validate_identity("SHOW INDEXES IN ACCOUNT STARTS WITH 'SYS_' LIMIT 10 FROM 'SYS_A'")
+
+        ast = self.validate_identity("SHOW TERSE INDEXES")
+        self.assertEqual(ast.this, "INDEXES")
+        self.assertTrue(ast.args.get("terse"))
+
+        ast = parse_one("SHOW INDEXES IN TABLE db1.schema1.t1", read="snowflake")
+        self.assertEqual(ast.find(exp.Table).sql(dialect="snowflake"), "db1.schema1.t1")
+
     def test_show_views(self):
         self.validate_identity("SHOW TERSE VIEWS")
         self.validate_identity("SHOW VIEWS")
